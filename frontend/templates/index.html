@@ -4,11 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BISINDO AI - Live Detection</title>
+    <title>BISINDO AI - Sign Language Recognition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Custom font import untuk menyerupai Figma */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
         body {
             font-family: 'Inter', sans-serif;
@@ -36,47 +35,47 @@
 
             <!-- Menu Workspace -->
             <p class="text-xs font-bold text-slate-400 mb-4 tracking-wider">WORKSPACE</p>
-            <nav class="space-y-1.5">
-                <a href="#"
-                    class="flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <nav class="space-y-1.5" id="sidebar-nav">
+                <button type="button" data-page="dashboard"
+                    class="nav-btn w-full flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg bg-[#243B6B] text-white border-l-4 border-blue-500 font-semibold shadow-inner transition text-left">
+                    <svg class="w-5 h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
                         </path>
                     </svg>
                     Dashboard
-                </a>
-                <a href="#"
-                    class="flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg bg-[#243B6B] text-white border-l-4 border-blue-500 font-semibold shadow-inner transition">
-                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                </button>
+                <button type="button" data-page="live"
+                    class="nav-btn w-full flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
                         </path>
                     </svg>
                     Live Detection
-                </a>
-                <a href="#"
-                    class="flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                </button>
+                <button type="button" data-page="history"
+                    class="nav-btn w-full flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     Detection History
-                </a>
-                <a href="#"
-                    class="flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                </button>
+                <button type="button" data-page="guide"
+                    class="nav-btn w-full flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition text-left">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
                         </path>
                     </svg>
                     BISINDO Alphabet Guide
-                </a>
+                </button>
             </nav>
         </div>
 
         <!-- Info Model Bawah Sidebar -->
-        <div class="p-6">
+        <div class="p-6 space-y-4">
             <div class="bg-[#242F4A] rounded-xl p-4 border border-[#344161]">
                 <svg class="w-6 h-6 text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -84,7 +83,11 @@
                     </path>
                 </svg>
                 <h4 class="text-sm font-bold text-white mb-1">Built to understand.</h4>
-                <p class="text-xs text-slate-400">Custom CNN - 26 alphabets<br>TensorFlow & Flask</p>
+                <p class="text-xs text-slate-400">MobileNetV2 CNN • 26 alphabets<br>TensorFlow &amp; Flask</p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 px-1">
+                <span>🎓</span>
+                <span>University AI research project</span>
             </div>
         </div>
     </aside>
@@ -93,177 +96,521 @@
     <main class="flex-1 h-full overflow-y-auto bg-slate-50 relative">
         <div class="max-w-6xl mx-auto p-6 md:p-10">
 
+            <!-- Mobile Nav -->
+            <div class="flex md:hidden items-center gap-2 overflow-x-auto pb-4 mb-4 border-b border-slate-200">
+                <button type="button" data-page="dashboard" class="mobile-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shrink-0">Dashboard</button>
+                <button type="button" data-page="live" class="mobile-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Live Detection</button>
+                <button type="button" data-page="history" class="mobile-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">History</button>
+                <button type="button" data-page="guide" class="mobile-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Alphabet Guide</button>
+            </div>
+
             <!-- Breadcrumb & Top Bar -->
             <div class="flex justify-between items-center mb-8 border-b border-slate-200 pb-4">
                 <div class="text-sm text-slate-500 font-medium">
-                    Workspace <span class="mx-2">›</span> <span class="text-slate-800 font-bold">Live Detection</span>
+                    Workspace <span class="mx-2">›</span> <span class="text-slate-800 font-bold" id="breadcrumb-title">Dashboard</span>
                 </div>
                 <div class="hidden sm:flex items-center gap-4">
-                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold tracking-wide">AI
-                        RESEARCH</span>
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold tracking-wide">AI RESEARCH</span>
                     <span class="text-sm text-slate-500 font-medium">Indonesian Sign Language</span>
+                    <span class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-700">ID</span>
                 </div>
             </div>
 
-            <!-- Page Title -->
-            <div class="mb-6">
-                <h2 class="text-3xl font-extrabold text-[#1A233A] mb-2">Live detection</h2>
-                <p class="text-slate-500 text-sm">Position your hands in view or upload an image to explore BISINDO
-                    alphabet recognition.</p>
-            </div>
-
-            <!-- Layout 2 Kolom -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-                <!-- KOLOM KIRI: Kamera & Upload -->
-                <div class="lg:col-span-2 flex flex-col gap-6">
-
-                    <!-- Tab Pemilihan Mode -->
-                    <div class="flex gap-2">
-                        <button id="tab-kamera"
-                            class="px-5 py-2.5 text-sm font-semibold rounded-lg bg-blue-600 text-white shadow-md transition-all">Camera
-                            Input</button>
-                        <button id="tab-upload"
-                            class="px-5 py-2.5 text-sm font-semibold rounded-lg text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-all">Upload
-                            Image</button>
+            <!-- ========================================================= -->
+            <!-- PAGE 1: DASHBOARD -->
+            <!-- ========================================================= -->
+            <section id="page-dashboard" class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-[#1A233A] mb-1">Welcome to BISINDO AI</h2>
+                        <p class="text-slate-500 text-sm">A small gesture. A new way to understand.</p>
                     </div>
+                    <span class="text-xs font-bold text-blue-600 tracking-wider uppercase">26 ALPHABET CLASSES</span>
+                </div>
 
-                    <!-- Container Input -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="flex justify-between items-center p-4 border-b border-slate-100 bg-slate-50/50">
-                            <h3 class="font-semibold text-slate-700" id="input-title">Camera preview</h3>
-                            <div class="flex items-center gap-2 text-xs font-bold text-green-600 bg-green-100 px-3 py-1.5 rounded-full"
-                                id="status-badge">
-                                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                                Camera on
-                            </div>
-                        </div>
-
-                        <!-- Mode 1: Kamera -->
-                        <div id="mode-kamera"
-                            class="relative bg-[#1A233A] aspect-video w-full flex items-center justify-center">
-                            <video id="videoElement" autoplay playsinline
-                                class="w-full h-full object-cover transform -scale-x-100"></video>
-
-                            <!-- Bounding Box Hijau (ROI) -->
-                            <div
-                                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3/5 h-3/5 border-2 border-green-400 border-dashed rounded-xl z-10 bg-green-400/5">
-                            </div>
-
-                            <!-- Label Bawah Kamera -->
-                            <div
-                                class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-[#1A233A]/80 backdrop-blur text-white text-xs px-4 py-2 rounded-lg font-medium border border-slate-600">
-                                Place your hand inside the detection area
-                            </div>
-                        </div>
-
-                        <!-- Mode 2: Upload (Hidden by default) -->
-                        <div id="mode-upload"
-                            class="hidden aspect-video w-full bg-slate-50 flex-col items-center justify-center p-6 border-t border-slate-100">
-                            <input type="file" id="fileInput" accept="image/*" class="hidden">
-
-                            <!-- Area Preview Gambar -->
-                            <div id="upload-placeholder"
-                                class="text-center w-full flex flex-col items-center justify-center h-full border-2 border-dashed border-slate-300 rounded-xl bg-white hover:bg-slate-50 transition cursor-pointer"
-                                onclick="document.getElementById('fileInput').click()">
-                                <svg class="w-12 h-12 text-slate-400 mb-3" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
-                                </svg>
-                                <span class="text-slate-600 font-semibold">Click to browse image</span>
-                                <span class="text-slate-400 text-xs mt-1">Supports JPG, PNG</span>
-                            </div>
-
-                            <img id="imagePreview"
-                                class="hidden h-full object-contain rounded-lg shadow-sm border border-slate-200">
-                            <button id="btn-change-image"
-                                class="hidden mt-4 px-4 py-2 text-xs font-semibold bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition"
-                                onclick="document.getElementById('fileInput').click()">Change Image</button>
-                        </div>
-                    </div>
-
-                    <!-- Panduan Kamera -->
-                    <div
-                        class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col sm:flex-row gap-6 justify-between">
-                        <div class="flex items-start gap-3">
-                            <div
-                                class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <!-- Hero Banner -->
+                <div class="bg-[#1A233A] rounded-2xl p-6 md:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lg">
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="text-[11px] font-bold tracking-widest text-blue-400 uppercase">Indonesian Sign Language Recognition</p>
+                        <h3 class="text-2xl md:text-4xl font-extrabold leading-tight">
+                            Turn hand gestures into alphabet predictions.
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed max-w-xl">
+                            Explore BISINDO A–Z with a Transfer Learning MobileNetV2 Convolutional Neural Network and webcam-based real-time image classification.
+                        </p>
+                        <div class="pt-2">
+                            <button type="button" onclick="navigateTo('live')"
+                                class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
+                                    </path>
                                 </svg>
-                            </div>
-                            <div>
-                                <h4 class="text-sm font-bold text-[#1A233A] mb-1">For a clearer capture</h4>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">Good lighting</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">Keep hands evenly lit.</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">Stay inside the box</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">Exclude your face & body.</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs font-semibold text-slate-800">Plain background</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">Use a solid wall behind.</p>
-                                    </div>
-                                </div>
+                                Start Recognition
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="bg-[#242F4A] rounded-xl p-3 border border-[#344161]">
+                            <img src="/static/alphabet/A.jpg" alt="BISINDO A"
+                                class="w-full h-44 object-cover rounded-lg mb-2.5 bg-slate-800">
+                            <div class="flex items-center justify-between text-xs px-1">
+                                <span class="text-slate-300 font-medium">A · BISINDO alphabet</span>
+                                <span class="bg-[#1A233A] text-slate-300 border border-slate-600 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider">SAMPLE</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- KOLOM KANAN: Hasil -->
-                <div class="flex flex-col gap-6">
-
-                    <!-- Kartu Hasil Pengenalan -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="p-4 border-b border-slate-100 flex justify-between items-center">
-                            <h3 class="font-semibold text-slate-700">Recognition result</h3>
-                            <span
-                                class="text-[10px] font-bold uppercase tracking-wider text-green-600 bg-green-50 px-2 py-1 rounded border border-green-100"
-                                id="status-recognized">Recognized</span>
+                <!-- 4 Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">🤟</span>
+                            <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">MODEL</span>
                         </div>
-
-                        <div class="p-6 flex flex-col items-center">
-                            <p class="text-[10px] font-bold text-blue-600 tracking-widest uppercase mb-4">Predicted
-                                Letter</p>
-                            <!-- Huruf Besar Hasil Prediksi -->
-                            <h1 class="text-8xl font-black text-[#1A233A] mb-2" id="result-letter">-</h1>
-                            <p class="text-xs text-slate-400 mb-8">BISINDO alphabet</p>
-
-                            <!-- Bar Akurasi -->
-                            <div class="w-full">
-                                <div class="flex justify-between items-end mb-2">
-                                    <span class="text-xs text-slate-500 font-medium">Prediction confidence</span>
-                                    <span class="text-lg font-bold text-[#1A233A]" id="result-accuracy">0.00%</span>
-                                </div>
-                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                                    <div class="bg-green-500 h-full transition-all duration-500 ease-out"
-                                        id="accuracy-bar" style="width: 0%"></div>
-                                </div>
-                            </div>
-                        </div>
+                        <p class="text-3xl font-extrabold text-[#1A233A]">26</p>
+                        <p class="text-xs text-slate-500 mt-1">Alphabet classes · A–Z</p>
                     </div>
 
-                    <!-- Kartu Info Sistem -->
-                    <div class="bg-blue-50/50 rounded-2xl border border-blue-100 p-6">
-                        <h4 class="text-sm font-bold text-[#1A233A] mb-2">Custom CNN • 26 classes</h4>
-                        <p class="text-xs text-slate-500 leading-relaxed">
-                            TensorFlow + Keras model, served by Flask. JavaScript Snapshot API sends a frame every 500ms
-                            for image classification locally.
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">INTERVAL</span>
+                        </div>
+                        <p class="text-3xl font-extrabold text-[#1A233A]">500 ms</p>
+                        <p class="text-xs text-slate-500 mt-1">Snapshot classification interval</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </span>
+                            <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">SESSION LOG</span>
+                        </div>
+                        <p class="text-3xl font-extrabold text-[#1A233A]" id="dash-total-recognitions">0</p>
+                        <p class="text-xs text-slate-500 mt-1">Recorded recognitions</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">Aa</span>
+                            <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">LATEST</span>
+                        </div>
+                        <p class="text-3xl font-extrabold text-[#1A233A]" id="dash-latest-letter">-</p>
+                        <p class="text-xs text-slate-500 mt-1" id="dash-latest-conf">No prediction yet</p>
+                    </div>
+                </div>
+
+                <!-- 2 Bottom Info Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-blue-600">⚙️</span>
+                                <h4 class="text-base font-bold text-[#1A233A]">Purpose-built for BISINDO</h4>
+                            </div>
+                            <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                                An academic AI project for recognizing Indonesian Sign Language alphabet gestures. Built with MobileNetV2 Transfer Learning in TensorFlow/Keras (100% Test Accuracy on 896 test images, 95.04% Best Validation Accuracy) and served locally via Flask.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">TensorFlow 2.10</span>
+                                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">MobileNetV2</span>
+                                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">Flask</span>
+                                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold">Snapshot API</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400">
+                            Session recognition counts and timestamps are stored locally in your browser via localStorage.
                         </p>
                     </div>
 
+                    <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                        <h4 class="text-base font-bold text-[#1A233A] mb-4">From camera to classification</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">01</span>
+                                <div>
+                                    <p class="text-sm font-bold text-[#1A233A]">Capture</p>
+                                    <p class="text-xs text-slate-500">JavaScript Snapshot API captures a frame every 500ms.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                                <div>
+                                    <p class="text-sm font-bold text-[#1A233A]">Classify</p>
+                                    <p class="text-xs text-slate-500">Flask preprocesses to 224×224 and runs MobileNetV2.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">03</span>
+                                <div>
+                                    <p class="text-sm font-bold text-[#1A233A]">Understand</p>
+                                    <p class="text-xs text-slate-500">View predicted letter, confidence bar, and saved history.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
+
+                <!-- Footer CTA -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 text-xs text-slate-500">
+                    <span>New to BISINDO? Explore the A–Z alphabet guide before you begin.</span>
+                    <button type="button" onclick="navigateTo('guide')" class="text-blue-600 font-semibold hover:underline text-left sm:text-right">
+                        Open alphabet guide →
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PAGE 2: LIVE DETECTION -->
+            <!-- ========================================================= -->
+            <section id="page-live" class="hidden">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-extrabold text-[#1A233A] mb-2">Live detection</h2>
+                    <p class="text-slate-500 text-sm">Position your hands in view or upload an image to explore BISINDO alphabet recognition.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- KOLOM KIRI: Kamera & Upload -->
+                    <div class="lg:col-span-2 flex flex-col gap-6">
+                        <div class="flex gap-2">
+                            <button id="tab-kamera"
+                                class="px-5 py-2.5 text-sm font-semibold rounded-lg bg-blue-600 text-white shadow-md transition-all">Camera Input</button>
+                            <button id="tab-upload"
+                                class="px-5 py-2.5 text-sm font-semibold rounded-lg text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-all">Upload Image</button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div class="flex justify-between items-center p-4 border-b border-slate-100 bg-slate-50/50">
+                                <h3 class="font-semibold text-slate-700" id="input-title">Camera preview</h3>
+                                <div class="flex items-center gap-2 text-xs font-bold text-green-600 bg-green-100 px-3 py-1.5 rounded-full" id="status-badge">
+                                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                    Camera on
+                                </div>
+                            </div>
+
+                            <!-- Mode 1: Kamera -->
+                            <div id="mode-kamera" class="relative bg-[#1A233A] aspect-video w-full flex items-center justify-center">
+                                <video id="videoElement" autoplay playsinline class="w-full h-full object-cover transform -scale-x-100"></video>
+                                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3/5 h-3/5 border-2 border-green-400 border-dashed rounded-xl z-10 bg-green-400/5"></div>
+                                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-[#1A233A]/80 backdrop-blur text-white text-xs px-4 py-2 rounded-lg font-medium border border-slate-600">
+                                    Place your hand inside the detection area
+                                </div>
+                            </div>
+
+                            <!-- Mode 2: Upload -->
+                            <div id="mode-upload" class="hidden aspect-video w-full bg-slate-50 flex-col items-center justify-center p-6 border-t border-slate-100">
+                                <input type="file" id="fileInput" accept="image/*" class="hidden">
+                                <div id="upload-placeholder"
+                                    class="text-center w-full flex flex-col items-center justify-center h-full border-2 border-dashed border-slate-300 rounded-xl bg-white hover:bg-slate-50 transition cursor-pointer"
+                                    onclick="document.getElementById('fileInput').click()">
+                                    <svg class="w-12 h-12 text-slate-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                    </svg>
+                                    <span class="text-slate-600 font-semibold">Click to browse image</span>
+                                    <span class="text-slate-400 text-xs mt-1">Supports JPG, PNG</span>
+                                </div>
+                                <img id="imagePreview" class="hidden h-full max-h-72 object-contain rounded-lg shadow-sm border border-slate-200">
+                                <button id="btn-change-image"
+                                    class="hidden mt-4 px-4 py-2 text-xs font-semibold bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition"
+                                    onclick="document.getElementById('fileInput').click()">Change Image</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="text-sm font-bold text-[#1A233A] mb-1">For a clearer capture</h4>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-800">Good lighting</p>
+                                            <p class="text-xs text-slate-500 mt-0.5">Keep hands evenly lit.</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-800">Stay inside the box</p>
+                                            <p class="text-xs text-slate-500 mt-0.5">Exclude your face &amp; body.</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-semibold text-slate-800">Plain background</p>
+                                            <p class="text-xs text-slate-500 mt-0.5">Use a solid wall behind.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN: Hasil -->
+                    <div class="flex flex-col gap-6">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div class="p-4 border-b border-slate-100 flex justify-between items-center">
+                                <h3 class="font-semibold text-slate-700">Recognition result</h3>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-green-600 bg-green-50 px-2 py-1 rounded border border-green-100" id="status-recognized">Recognized</span>
+                            </div>
+
+                            <div class="p-6 flex flex-col items-center">
+                                <p class="text-[10px] font-bold text-blue-600 tracking-widest uppercase mb-4">Predicted Letter</p>
+                                <h1 class="text-8xl font-black text-[#1A233A] mb-2" id="result-letter">-</h1>
+                                <p class="text-xs text-slate-400 mb-8">BISINDO alphabet</p>
+
+                                <div class="w-full space-y-4">
+                                    <div>
+                                        <div class="flex justify-between items-end mb-2">
+                                            <span class="text-xs text-slate-500 font-medium">Prediction confidence</span>
+                                            <span class="text-lg font-bold text-[#1A233A]" id="result-accuracy">0.00%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-green-500 h-full transition-all duration-500 ease-out" id="accuracy-bar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Hold-to-Confirm Progress -->
+                                    <div class="pt-2 border-t border-slate-100">
+                                        <div class="flex justify-between items-center mb-1.5">
+                                            <span class="text-[11px] font-semibold text-slate-500" id="hold-status-text">Tahan isyarat untuk konfirmasi</span>
+                                            <span class="text-[11px] font-bold text-blue-600" id="hold-percent">0%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-blue-600 h-full transition-all duration-200 ease-linear" id="hold-bar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Perangkai Kata & Suara -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <h3 class="font-semibold text-slate-700 text-sm">Rangkaian Kata &amp; Suara</h3>
+                                <div class="flex items-center gap-3">
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+                                        <input type="checkbox" id="auto-append-toggle" checked class="rounded text-blue-600 focus:ring-blue-500">
+                                        ⚡ Otomatis
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+                                        <input type="checkbox" id="auto-voice-toggle" checked class="rounded text-blue-600 focus:ring-blue-500">
+                                        🔊 Suara
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 min-h-[60px] flex items-center justify-between gap-2">
+                                <p id="word-builder-text" class="text-xl font-extrabold tracking-wider text-[#1A233A] break-all">
+                                    <span class="text-slate-400 text-xs font-normal tracking-normal">Belum ada huruf terangkai...</span>
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" id="btn-add-current-letter" onclick="addCurrentDetectedLetter()"
+                                    class="col-span-2 py-2 px-4 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                                    ➕ Tambah Huruf Saat Ini
+                                </button>
+                                <button type="button" onclick="speakWord()"
+                                    class="col-span-2 py-2.5 px-4 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                                    🔊 Ucapkan Rangkaian Kata
+                                </button>
+                                <button type="button" onclick="addSpaceToWord()"
+                                    class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition">
+                                    ␣ Spasi
+                                </button>
+                                <button type="button" onclick="backspaceWord()"
+                                    class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition">
+                                    ⌫ Hapus
+                                </button>
+                                <button type="button" onclick="clearWord()"
+                                    class="col-span-2 py-2 px-3 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold rounded-lg transition">
+                                    🗑 Reset Kata
+                                </button>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                                <span class="text-slate-500">Durasi tahan:</span>
+                                <select id="hold-duration-select" class="px-2.5 py-1 border border-slate-200 rounded-lg bg-white text-slate-700 font-semibold focus:outline-none">
+                                    <option value="1000">1.0 detik</option>
+                                    <option value="1500" selected>1.5 detik</option>
+                                    <option value="2000">2.0 detik</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50/50 rounded-2xl border border-blue-100 p-5">
+                            <h4 class="text-sm font-bold text-[#1A233A] mb-1.5">MobileNetV2 CNN • 26 classes</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Tahan gestur tangan (confidence ≥ 70%) selama durasi pilihan agar huruf otomatis masuk ke rangkaian kata dan diucapkan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PAGE 3: DETECTION HISTORY -->
+            <!-- ========================================================= -->
+            <section id="page-history" class="hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-[#1A233A] mb-1">Detection history</h2>
+                        <p class="text-slate-500 text-sm">Review alphabet predictions from your recognition sessions.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="exportHistoryCSV()"
+                            class="px-4 py-2 text-xs font-semibold bg-white border border-slate-200 text-slate-700 rounded-lg hover:bg-slate-50 transition">
+                            Export CSV
+                        </button>
+                        <button type="button" onclick="clearHistory()"
+                            class="px-4 py-2 text-xs font-semibold bg-red-50 border border-red-200 text-red-600 rounded-lg hover:bg-red-100 transition">
+                            Clear History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">📊</div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-[#1A233A]" id="hist-total">0</p>
+                            <p class="text-xs text-slate-500">Total recognitions</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">🤟</div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-[#1A233A]">26</p>
+                            <p class="text-xs text-slate-500">Supported alphabet classes</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">🎯</div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-[#1A233A]" id="hist-avg-conf">0.0%</p>
+                            <p class="text-xs text-slate-500">Average confidence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <!-- Filter Bar -->
+                    <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-3 flex-1">
+                            <input type="text" id="history-search" placeholder="Search by alphabet..."
+                                class="px-3.5 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-48">
+                            <select id="history-letter-filter"
+                                class="px-3 py-2 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none">
+                                <option value="">All alphabets</option>
+                            </select>
+                            <select id="history-conf-filter"
+                                class="px-3 py-2 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none">
+                                <option value="0">All confidence</option>
+                                <option value="90">≥ 90%</option>
+                                <option value="75">≥ 75%</option>
+                            </select>
+                        </div>
+                        <span class="text-xs text-slate-400 font-medium">Newest first</span>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-100 bg-slate-50/70 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                    <th class="py-3.5 px-6">Timestamp</th>
+                                    <th class="py-3.5 px-6">Predicted Alphabet</th>
+                                    <th class="py-3.5 px-6">Confidence</th>
+                                    <th class="py-3.5 px-6">Mode</th>
+                                    <th class="py-3.5 px-6">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="history-empty" class="hidden py-12 text-center">
+                        <p class="text-sm font-semibold text-slate-600 mb-1">Belum ada riwayat deteksi</p>
+                        <p class="text-xs text-slate-400 mb-4">Mulai deteksi lewat Live Detection (kamera atau unggah gambar) untuk mencatat riwayat.</p>
+                        <button type="button" onclick="navigateTo('live')"
+                            class="px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-500 transition">
+                            Buka Live Detection
+                        </button>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span id="history-showing">Showing 0 records</span>
+                        <div class="flex items-center gap-1.5" id="history-pagination"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PAGE 4: BISINDO ALPHABET GUIDE -->
+            <!-- ========================================================= -->
+            <section id="page-guide" class="hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-[#1A233A] mb-1">BISINDO alphabet guide</h2>
+                        <p class="text-slate-500 text-sm">Explore the 26 letters of the Indonesian Sign Language alphabet.</p>
+                    </div>
+                    <span class="text-xs font-bold text-blue-600 tracking-wider uppercase">A–Z · 26 LETTERS</span>
+                </div>
+
+                <!-- Info Banner -->
+                <div class="bg-blue-50/70 border border-blue-100 rounded-xl px-4 py-3 text-xs text-slate-600 flex items-center gap-2.5">
+                    <span class="text-blue-600 font-bold">ⓘ</span>
+                    <span>Sample gestures from the BISINDO dataset (A–Z). Regional forms may vary; learn with a qualified Deaf BISINDO educator.</span>
+                </div>
+
+                <!-- Search -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <input type="text" id="guide-search" placeholder="Search a letter (e.g. A, B, Z)..."
+                        class="px-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-72">
+                    <span class="text-xs text-slate-400 font-medium" id="guide-count">Showing all 26 letters</span>
+                </div>
+
+                <!-- Grid 26 Huruf -->
+                <div id="guide-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4">
+                    <!-- Diisi JS -->
+                </div>
+            </section>
+
         </div>
     </main>
 
-    <!-- SCRIPT LOGIKA KAMERA & API -->
+    <!-- Modal Preview Huruf (Alphabet Guide) -->
+    <div id="letter-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="closeLetterModal()">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold text-[#1A233A]" id="modal-letter-title">Huruf A</h3>
+                <button type="button" onclick="closeLetterModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+            </div>
+            <img id="modal-letter-img" src="" alt="" class="w-full aspect-square object-cover rounded-xl border border-slate-200 mb-3 bg-slate-100">
+            <p class="text-xs text-slate-500">Contoh citra referensi dataset BISINDO kelas <strong id="modal-letter-name">A</strong>. Pastikan posisi tangan jelas di dalam kotak hijau saat mencoba di Live Detection.</p>
+        </div>
+    </div>
+
     <script>
+        const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        const STORAGE_KEY = 'bisindo_detection_history';
+        const PAGE_SIZE = 8;
+
         const video = document.getElementById('videoElement');
         const tabKamera = document.getElementById('tab-kamera');
         const tabUpload = document.getElementById('tab-upload');
@@ -276,9 +623,419 @@
 
         let stream = null;
         let detectionInterval = null;
+        let currentPage = 'dashboard';
+        let currentInputMode = 'camera';
+        let historyCurrentPage = 1;
+        let lastLoggedLetter = null;
+        let lastLoggedTime = 0;
 
-        // Fungsi Memanggil API Flask
-        async function fetchPrediction(base64Image) {
+        // --------------------------------------------------------
+        // NAVIGATION (SPA)
+        // --------------------------------------------------------
+        const PAGE_TITLES = {
+            dashboard: 'Dashboard',
+            live: 'Live Detection',
+            history: 'Detection History',
+            guide: 'BISINDO Alphabet Guide'
+        };
+
+        function navigateTo(page) {
+            currentPage = page;
+            document.getElementById('breadcrumb-title').innerText = PAGE_TITLES[page] || 'Dashboard';
+
+            ['dashboard', 'live', 'history', 'guide'].forEach(p => {
+                document.getElementById('page-' + p).classList.toggle('hidden', p !== page);
+            });
+
+            // Desktop sidebar style
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.page === page;
+                btn.className = active
+                    ? 'nav-btn w-full flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg bg-[#243B6B] text-white border-l-4 border-blue-500 font-semibold shadow-inner transition text-left'
+                    : 'nav-btn w-full flex items-center gap-3 text-sm px-4 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition text-left';
+            });
+
+            // Mobile nav style
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                const active = btn.dataset.page === page;
+                btn.className = active
+                    ? 'mobile-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white shrink-0'
+                    : 'mobile-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+            });
+
+            if (page === 'live' && currentInputMode === 'camera') {
+                startCamera();
+            } else {
+                stopCamera();
+            }
+
+            if (page === 'dashboard') renderDashboardStats();
+            if (page === 'history') renderHistory();
+        }
+
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+        });
+
+        // --------------------------------------------------------
+        // HISTORY STORAGE & RENDERING
+        // --------------------------------------------------------
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function saveHistoryRecord(letter, confidenceStr, sourceMode) {
+            const conf = parseFloat(confidenceStr);
+            const now = Date.now();
+            if (sourceMode === 'Camera') {
+                if (isNaN(conf) || conf < 60) return;
+                if (letter === lastLoggedLetter && (now - lastLoggedTime) < 2000) return;
+                lastLoggedLetter = letter;
+                lastLoggedTime = now;
+            }
+
+            const history = getHistory();
+            const d = new Date();
+            const dateStr = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+            const timeStr = d.toLocaleTimeString('en-GB', { hour12: false });
+
+            history.unshift({
+                id: now,
+                date: dateStr,
+                time: timeStr,
+                letter: letter,
+                confidence: conf,
+                mode: sourceMode
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 500)));
+            renderDashboardStats();
+        }
+
+        function renderDashboardStats() {
+            const history = getHistory();
+            document.getElementById('dash-total-recognitions').innerText = history.length;
+            if (history.length > 0) {
+                document.getElementById('dash-latest-letter').innerText = history[0].letter;
+                document.getElementById('dash-latest-conf').innerText = `${history[0].confidence.toFixed(2)}% confidence (${history[0].mode})`;
+            } else {
+                document.getElementById('dash-latest-letter').innerText = '-';
+                document.getElementById('dash-latest-conf').innerText = 'No prediction yet';
+            }
+        }
+
+        function renderHistory() {
+            const all = getHistory();
+            document.getElementById('hist-total').innerText = all.length;
+            const avg = all.length > 0
+                ? (all.reduce((s, x) => s + (x.confidence || 0), 0) / all.length).toFixed(1)
+                : '0.0';
+            document.getElementById('hist-avg-conf').innerText = avg + '%';
+
+            const searchVal = document.getElementById('history-search').value.trim().toUpperCase();
+            const letterFilter = document.getElementById('history-letter-filter').value;
+            const minConf = parseFloat(document.getElementById('history-conf-filter').value || '0');
+
+            const filtered = all.filter(item => {
+                if (searchVal && !item.letter.includes(searchVal) && !(`LETTER ${item.letter}`).includes(searchVal)) return false;
+                if (letterFilter && item.letter !== letterFilter) return false;
+                if (item.confidence < minConf) return false;
+                return true;
+            });
+
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            if (historyCurrentPage > totalPages) historyCurrentPage = totalPages;
+
+            const startIdx = (historyCurrentPage - 1) * PAGE_SIZE;
+            const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+            const tbody = document.getElementById('history-table-body');
+            const emptyBox = document.getElementById('history-empty');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                document.getElementById('history-showing').innerText = 'Showing 0 records';
+                document.getElementById('history-pagination').innerHTML = '';
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            tbody.innerHTML = pageItems.map(item => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3.5 px-6 text-slate-500 whitespace-nowrap">
+                        <span class="font-medium text-slate-700">${item.date}</span>
+                        <span class="ml-2 text-slate-400">${item.time}</span>
+                    </td>
+                    <td class="py-3.5 px-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 font-bold flex items-center justify-center border border-blue-100">${item.letter}</span>
+                            <span class="font-semibold text-slate-700">Letter ${item.letter}</span>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-20 bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-green-500 h-full" style="width: ${Math.min(100, item.confidence)}%"></div>
+                            </div>
+                            <span class="font-bold text-slate-700">${item.confidence.toFixed(1)}%</span>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-6 text-slate-500">${item.mode}</td>
+                    <td class="py-3.5 px-6">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-50 text-green-700 border border-green-100">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                            Recognized
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('history-showing').innerText =
+                `Showing ${startIdx + 1}–${startIdx + pageItems.length} of ${filtered.length} records`;
+
+            let pagHtml = '';
+            for (let p = 1; p <= totalPages; p++) {
+                if (totalPages > 6 && Math.abs(p - historyCurrentPage) > 2 && p !== 1 && p !== totalPages) continue;
+                pagHtml += `<button type="button" onclick="goHistoryPage(${p})" class="w-7 h-7 rounded-lg font-semibold ${p === historyCurrentPage ? 'bg-blue-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">${p}</button>`;
+            }
+            document.getElementById('history-pagination').innerHTML = pagHtml;
+        }
+
+        function goHistoryPage(p) {
+            historyCurrentPage = p;
+            renderHistory();
+        }
+
+        function clearHistory() {
+            if (!confirm('Hapus seluruh riwayat deteksi dari browser?')) return;
+            localStorage.removeItem(STORAGE_KEY);
+            historyCurrentPage = 1;
+            renderHistory();
+            renderDashboardStats();
+        }
+
+        function exportHistoryCSV() {
+            const rows = getHistory();
+            if (rows.length === 0) {
+                alert('Riwayat deteksi masih kosong.');
+                return;
+            }
+            const csv = ['Date,Time,Letter,Confidence,Mode']
+                .concat(rows.map(r => `${r.date},${r.time},${r.letter},${r.confidence.toFixed(2)},${r.mode}`))
+                .join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'bisindo_detection_history.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Isi dropdown filter huruf
+        const letterSelect = document.getElementById('history-letter-filter');
+        ALPHABET.forEach(l => {
+            const opt = document.createElement('option');
+            opt.value = l;
+            opt.textContent = `Letter ${l}`;
+            letterSelect.appendChild(opt);
+        });
+        ['history-search', 'history-letter-filter', 'history-conf-filter'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                historyCurrentPage = 1;
+                renderHistory();
+            });
+            document.getElementById(id).addEventListener('change', () => {
+                historyCurrentPage = 1;
+                renderHistory();
+            });
+        });
+
+        // --------------------------------------------------------
+        // ALPHABET GUIDE
+        // --------------------------------------------------------
+        function renderAlphabetGuide(query = '') {
+            const q = query.trim().toUpperCase();
+            const list = q ? ALPHABET.filter(l => l.includes(q)) : ALPHABET;
+            document.getElementById('guide-count').innerText =
+                list.length === 26 ? 'Showing all 26 letters' : `Showing ${list.length} of 26 letters`;
+
+            document.getElementById('guide-grid').innerHTML = list.map(l => `
+                <button type="button" onclick="openLetterModal('${l}')"
+                    class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm hover:shadow-md hover:border-blue-300 transition text-left group">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-slate-100 mb-2.5 border border-slate-100">
+                        <img src="/static/alphabet/${l}.jpg" alt="BISINDO ${l}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="flex items-center justify-between px-0.5">
+                        <span class="text-base font-extrabold text-[#1A233A]">${l}</span>
+                        <span class="text-[9px] font-bold tracking-wider text-slate-400 uppercase">BISINDO</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openLetterModal(letter) {
+            document.getElementById('modal-letter-title').innerText = `BISINDO — Huruf ${letter}`;
+            document.getElementById('modal-letter-name').innerText = letter;
+            document.getElementById('modal-letter-img').src = `/static/alphabet/${letter}.jpg`;
+            document.getElementById('letter-modal').classList.remove('hidden');
+        }
+
+        function closeLetterModal() {
+            document.getElementById('letter-modal').classList.add('hidden');
+        }
+
+        document.getElementById('guide-search').addEventListener('input', (e) => {
+            renderAlphabetGuide(e.target.value);
+        });
+
+        // --------------------------------------------------------
+        // WORD BUILDER, HOLD-TO-CONFIRM & TEXT-TO-SPEECH (SUARA)
+        // --------------------------------------------------------
+        const MIN_CONF_FOR_HOLD = 70;
+        const COOLDOWN_MS = 1500;
+        let assembledWord = '';
+        let holdCandidate = null;
+        let holdStartTime = 0;
+        let lastConfirmedAt = 0;
+        let cooldownActive = false;
+
+        function speakText(text) {
+            if (!text || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'id-ID';
+            utter.rate = 0.95;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function renderWordBuilder() {
+            const el = document.getElementById('word-builder-text');
+            if (!assembledWord) {
+                el.innerHTML = '<span class="text-slate-400 text-xs font-normal tracking-normal">Belum ada huruf terangkai...</span>';
+            } else {
+                el.textContent = assembledWord;
+            }
+        }
+
+        function appendConfirmedLetter(letter) {
+            assembledWord += letter;
+            renderWordBuilder();
+            if (document.getElementById('auto-voice-toggle').checked) {
+                speakText(letter);
+            }
+        }
+
+        function speakWord() {
+            if (!assembledWord.trim()) return;
+            speakText(assembledWord.trim().toLowerCase());
+        }
+
+        function addSpaceToWord() {
+            if (assembledWord && !assembledWord.endsWith(' ')) {
+                assembledWord += ' ';
+                renderWordBuilder();
+            }
+        }
+
+        function backspaceWord() {
+            if (assembledWord.length > 0) {
+                assembledWord = assembledWord.slice(0, -1);
+                renderWordBuilder();
+            }
+        }
+
+        function clearWord() {
+            assembledWord = '';
+            renderWordBuilder();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function addCurrentDetectedLetter() {
+            const letter = document.getElementById('result-letter').innerText.trim();
+            if (!letter || letter === '-' || letter === '...') return;
+            appendConfirmedLetter(letter);
+        }
+
+        document.getElementById('auto-append-toggle').addEventListener('change', (e) => {
+            const bar = document.getElementById('hold-bar');
+            const pctEl = document.getElementById('hold-percent');
+            const statusEl = document.getElementById('hold-status-text');
+            if (!e.target.checked) {
+                holdCandidate = null;
+                holdStartTime = 0;
+                cooldownActive = false;
+                bar.style.width = '0%';
+                pctEl.innerText = '0%';
+                statusEl.innerText = 'Isi otomatis nonaktif — klik Tambah Huruf';
+            } else {
+                statusEl.innerText = 'Tahan isyarat untuk konfirmasi';
+            }
+        });
+
+        function updateHoldProgress(letter, confidence) {
+            const now = Date.now();
+            const holdMs = parseInt(document.getElementById('hold-duration-select').value || '1500', 10);
+            const bar = document.getElementById('hold-bar');
+            const pctEl = document.getElementById('hold-percent');
+            const statusEl = document.getElementById('hold-status-text');
+
+            if (!document.getElementById('auto-append-toggle').checked) {
+                bar.style.width = '0%';
+                pctEl.innerText = '0%';
+                statusEl.innerText = 'Isi otomatis nonaktif — klik Tambah Huruf';
+                return;
+            }
+
+            if (cooldownActive) {
+                if (now - lastConfirmedAt < COOLDOWN_MS) {
+                    return;
+                }
+                cooldownActive = false;
+                holdCandidate = null;
+            }
+
+            if (confidence < MIN_CONF_FOR_HOLD) {
+                holdCandidate = null;
+                holdStartTime = 0;
+                bar.style.width = '0%';
+                bar.className = 'bg-blue-600 h-full transition-all duration-200 ease-linear';
+                pctEl.innerText = '0%';
+                statusEl.innerText = `Keyakinan < ${MIN_CONF_FOR_HOLD}%, tahan gestur lebih jelas`;
+                return;
+            }
+
+            if (letter !== holdCandidate) {
+                holdCandidate = letter;
+                holdStartTime = now;
+            }
+
+            const elapsed = now - holdStartTime;
+            const pct = Math.min(100, Math.round((elapsed / holdMs) * 100));
+            bar.style.width = pct + '%';
+            pctEl.innerText = pct + '%';
+
+            if (pct >= 100) {
+                bar.className = 'bg-green-500 h-full transition-all duration-200 ease-linear';
+                statusEl.innerText = `Huruf "${letter}" masuk ke kata!`;
+                appendConfirmedLetter(letter);
+                lastConfirmedAt = now;
+                cooldownActive = true;
+                holdCandidate = null;
+            } else {
+                bar.className = 'bg-blue-600 h-full transition-all duration-200 ease-linear';
+                statusEl.innerText = `Menahan "${letter}"...`;
+            }
+        }
+
+        // --------------------------------------------------------
+        // LIVE DETECTION: KAMERA & UPLOAD API
+        // --------------------------------------------------------
+        async function fetchPrediction(base64Image, sourceMode = 'Camera') {
             try {
                 const response = await fetch('/predict_snapshot', {
                     method: 'POST',
@@ -287,19 +1044,33 @@
                 });
                 const data = await response.json();
 
-                // Variabel `data.huruf` sesuai dengan app.py milikmu
                 if (data.huruf) {
+                    const confNum = parseFloat(data.akurasi);
                     document.getElementById('result-letter').innerText = data.huruf;
                     document.getElementById('result-accuracy').innerText = data.akurasi + '%';
                     document.getElementById('accuracy-bar').style.width = data.akurasi + '%';
+                    saveHistoryRecord(data.huruf, data.akurasi, sourceMode);
+
+                    if (sourceMode === 'Camera') {
+                        updateHoldProgress(data.huruf, confNum);
+                    } else if (document.getElementById('auto-append-toggle').checked) {
+                        appendConfirmedLetter(data.huruf);
+                        document.getElementById('hold-bar').style.width = '100%';
+                        document.getElementById('hold-percent').innerText = '100%';
+                        document.getElementById('hold-status-text').innerText = `Huruf "${data.huruf}" ditambahkan!`;
+                    } else {
+                        document.getElementById('hold-bar').style.width = '0%';
+                        document.getElementById('hold-percent').innerText = '0%';
+                        document.getElementById('hold-status-text').innerText = `Terdeteksi "${data.huruf}" — klik Tambah Huruf jika ingin merangkai`;
+                    }
                 }
             } catch (err) {
                 console.error("Gagal mendapat prediksi:", err);
             }
         }
 
-        // Fungsi Menyalakan Kamera
         async function startCamera() {
+            if (stream) return;
             try {
                 stream = await navigator.mediaDevices.getUserMedia({ video: true });
                 video.srcObject = stream;
@@ -307,14 +1078,13 @@
                 document.getElementById('status-badge').innerHTML = '<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Camera on';
                 document.getElementById('status-badge').className = "flex items-center gap-2 text-xs font-bold text-green-600 bg-green-100 px-3 py-1.5 rounded-full";
 
-                // Ambil snapshot tiap 500ms
                 detectionInterval = setInterval(() => {
                     if (!video.videoWidth) return;
                     const canvas = document.createElement('canvas');
                     canvas.width = video.videoWidth;
                     canvas.height = video.videoHeight;
                     canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-                    fetchPrediction(canvas.toDataURL('image/jpeg'));
+                    fetchPrediction(canvas.toDataURL('image/jpeg'), 'Camera');
                 }, 500);
             } catch (err) {
                 console.error("Akses kamera ditolak:", err);
@@ -323,13 +1093,17 @@
             }
         }
 
-        // Fungsi Mematikan Kamera
         function stopCamera() {
-            if (stream) stream.getTracks().forEach(track => track.stop());
-            if (detectionInterval) clearInterval(detectionInterval);
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            if (detectionInterval) {
+                clearInterval(detectionInterval);
+                detectionInterval = null;
+            }
         }
 
-        // Event Listener: Upload Gambar
         fileInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (file) {
@@ -340,51 +1114,41 @@
                     imagePreview.classList.remove('hidden');
                     btnChangeImage.classList.remove('hidden');
                     uploadPlaceholder.classList.add('hidden');
-
-                    // Reset UI hasil sementara memproses
                     document.getElementById('result-letter').innerText = '...';
-
-                    // Kirim ke backend
-                    fetchPrediction(base64Str);
+                    fetchPrediction(base64Str, 'Upload');
                 };
                 reader.readAsDataURL(file);
             }
         });
 
-        // Event Listener: Tab Switcher
         tabKamera.addEventListener('click', () => {
-            // Styling Tombol
+            currentInputMode = 'camera';
             tabKamera.className = "px-5 py-2.5 text-sm font-semibold rounded-lg bg-blue-600 text-white shadow-md transition-all";
             tabUpload.className = "px-5 py-2.5 text-sm font-semibold rounded-lg text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-all";
-
-            // Switch View
             modeKamera.classList.remove('hidden');
             modeUpload.classList.add('hidden');
             modeUpload.classList.remove('flex');
-
             document.getElementById('input-title').innerText = "Camera preview";
             startCamera();
         });
 
         tabUpload.addEventListener('click', () => {
-            // Styling Tombol
+            currentInputMode = 'upload';
             tabUpload.className = "px-5 py-2.5 text-sm font-semibold rounded-lg bg-blue-600 text-white shadow-md transition-all";
             tabKamera.className = "px-5 py-2.5 text-sm font-semibold rounded-lg text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-all";
-
-            // Switch View
             modeUpload.classList.remove('hidden');
             modeUpload.classList.add('flex');
             modeKamera.classList.add('hidden');
-
             document.getElementById('input-title').innerText = "Image Upload";
             document.getElementById('status-badge').innerHTML = 'Ready';
             document.getElementById('status-badge').className = "flex items-center gap-2 text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full";
-
             stopCamera();
         });
 
-        // Jalankan kamera saat pertama dibuka
-        startCamera();
+        // Init
+        renderAlphabetGuide();
+        renderDashboardStats();
+        renderHistory();
     </script>
 </body>
 

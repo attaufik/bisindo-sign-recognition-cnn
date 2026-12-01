@@ -1,13 +1,29 @@
 import base64
+from pathlib import Path
 import cv2
 import numpy as np
 from flask import Flask, render_template, request, jsonify
 from tensorflow.keras.models import load_model
+from tensorflow.keras.layers import DepthwiseConv2D
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
+
+class CompatDepthwiseConv2D(DepthwiseConv2D):
+    """Mengabaikan argumen 'groups' dari model Keras 2 saat dimuat di Keras 3."""
+    @classmethod
+    def from_config(cls, config):
+        config.pop('groups', None)
+        return super().from_config(config)
+
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / 'model_bisindo_cnn.h5'
 
 app = Flask(__name__)
 
-model = load_model('model_bisindo_cnn.h5')
+model = load_model(
+    str(MODEL_PATH),
+    custom_objects={'DepthwiseConv2D': CompatDepthwiseConv2D},
+    compile=False
+)
 
 class_names = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 
                'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
