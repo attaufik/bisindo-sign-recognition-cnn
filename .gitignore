@@ -27,3 +27,9 @@ frontend/static/uploads/*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Laporan & notebook berkomentar (tidak di-push ke GitHub)
+*.docx
+~$*
+*berkomentar*
+
